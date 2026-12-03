@@ -1,0 +1,35 @@
+<?xml version="1.0"?>
+<!-- A basic form: layout, inputs, validation, and show-if. -->
+<fdialog version="0.2">
+  <window id="install" title="Install ${app:-MyApp}" width="64" height="20" border="rounded">
+    <label style="bold">Configure installation</label>
+    <separator/>
+
+    <pane dir="row" gap="2">
+      <pane title="Options" width="50%">
+        <checkbox id="docs" checked="true">Install docs</checkbox>
+        <checkbox id="deps">Install dependencies</checkbox>
+        <checkbox id="mirror" show-if="deps">Use a mirror</checkbox>
+      </pane>
+      <pane title="Mode" width="50%">
+        <group id="mode">
+          <radio value="user" checked="true">Per-user</radio>
+          <radio value="system">System-wide</radio>
+        </group>
+      </pane>
+    </pane>
+
+    <input id="mirror_url" type="text" placeholder="https://..."
+           pattern="^https?://.+" error="Enter a full http(s) URL"
+           show-if="deps and mirror">Mirror URL:</input>
+
+    <input id="path" type="text" default="~/.local" required="true"
+           error="A path is required">Install path:</input>
+
+    <spacer/>
+    <buttons align="right">
+      <button value="ok" default="true" hotkey="o">OK</button>
+      <button value="cancel" cancel="true" hotkey="c">Cancel</button>
+    </buttons>
+  </window>
+</fdialog>

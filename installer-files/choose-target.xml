@@ -1,0 +1,26 @@
+<?xml version="1.0"?>
+<!-- Installer prompt: choose between a per-user and a system-wide install. -->
+<fdialog version="0.2">
+  <style>
+    .hint { dim: true; }
+  </style>
+
+  <window id="target" title="Install fdialog" width="66" height="17" border="rounded">
+    <label style="bold">Where should fdialog be installed?</label>
+    <separator/>
+
+    <group id="target_choice">
+      <radio value="user" checked="${user_checked:-true}">Just for me: ${user_bin}</radio>
+      <radio value="system" checked="${system_checked:-false}">System-wide: ${system_bin}</radio>
+    </group>
+
+    <spacer/>
+    <label class="hint" wrap="true">A system-wide install needs administrator permission. For unattended installs,
+pass --user, --system or --prefix to install.sh.</label>
+
+    <buttons align="right">
+      <button value="install" default="true" hotkey="i">Install</button>
+      <button value="cancel" cancel="true" hotkey="c">Cancel</button>
+    </buttons>
+  </window>
+</fdialog>

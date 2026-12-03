@@ -1,0 +1,20 @@
+<?xml version="1.0"?>
+<!-- Shortcut windows. Show one at a time with: fdialog shortcuts.xml --window <id> -->
+<fdialog version="0.2">
+  <msgbox id="hello" title="Hello">
+    Welcome to fdialog!
+  </msgbox>
+
+  <yesno id="delete" title="Delete" default="no"
+         yes-label="Delete it" no-label="Keep it">
+    Delete all build artifacts?
+  </yesno>
+
+  <confirm id="proceed" title="Continue">
+    This will overwrite existing files. Proceed?
+  </confirm>
+
+  <infobox id="working" title="Please wait" timeout="3">
+    Working on it...
+  </infobox>
+</fdialog>

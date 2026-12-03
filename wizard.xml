@@ -1,0 +1,42 @@
+<?xml version="1.0"?>
+<!-- A multi-window wizard using goto. Values from all windows end up in one output. -->
+<fdialog version="0.2">
+  <window id="step1" title="Setup (1 of 3): Account" width="56" height="14">
+    <label>Create your account.</label>
+    <spacer size="1"/>
+    <input id="username" required="true" pattern="^[a-z][a-z0-9_]{2,15}$"
+           error="3-16 chars: lowercase letters, digits, underscore">Username:</input>
+    <input id="password" type="password" required="true" minlength="8"
+           error="At least 8 characters">Password:</input>
+    <spacer/>
+    <buttons align="right">
+      <button value="cancel" cancel="true">Cancel</button>
+      <button value="next" goto="step2" default="true" hotkey="n">Next</button>
+    </buttons>
+  </window>
+
+  <window id="step2" title="Setup (2 of 3): Preferences" width="56" height="16">
+    <label>Pick your preferences.</label>
+    <spacer size="1"/>
+    <select id="shell">
+      <option value="bash" selected="true">bash</option>
+      <option value="zsh">zsh</option>
+      <option value="fish">fish</option>
+    </select>
+    <calendar id="start_date" min="2026-01-01"/>
+    <spacer/>
+    <buttons align="right">
+      <button value="back" goto="step1" validate="false" hotkey="b">Back</button>
+      <button value="next" goto="step3" default="true" hotkey="n">Next</button>
+    </buttons>
+  </window>
+
+  <window id="step3" title="Setup (3 of 3): Finish" width="56" height="10">
+    <label>All set, ${name:-friend}. Press Finish to apply your settings.</label>
+    <spacer/>
+    <buttons align="right">
+      <button value="back" goto="step2" validate="false" hotkey="b">Back</button>
+      <button value="finish" default="true" hotkey="f">Finish</button>
+    </buttons>
+  </window>
+</fdialog>

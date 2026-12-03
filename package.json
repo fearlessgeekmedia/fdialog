@@ -1,0 +1,17 @@
+{
+  "name": "fdialog",
+  "version": "0.0.1",
+  "description": "XML-based terminal dialogs for shell scripts",
+  "type": "module",
+  "bin": {
+    "fdialog": "./src/index.js"
+  },
+  "scripts": {
+    "build": "bun build --compile --minify --define 'process.env.OPENTUI_LIBC=\"glibc\"' src/index.js --outfile dist/fdialog",
+    "check": "bun src/index.js --check install.xml settings-tabs.xml wizard.xml shortcuts.xml progress.xml"
+  },
+  "devDependencies": {},
+  "dependencies": {
+    "@opentui/core": "^0.9.3"
+  }
+}

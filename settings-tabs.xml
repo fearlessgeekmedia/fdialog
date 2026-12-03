@@ -1,0 +1,47 @@
+<?xml version="1.0"?>
+<!-- Tabs, filepicker, calendar, menu, and a custom style block. -->
+<fdialog version="0.2">
+  <style>
+    window        { border-fg: cyan; title-fg: bright-white; }
+    button        { fg: black; bg: white; }
+    button:focus  { fg: bright-white; bg: blue; bold: true; }
+    input:invalid { fg: bright-red; }
+    .hint         { dim: true; }
+  </style>
+
+  <window id="settings" title="Settings" width="72" height="22" border="double">
+    <tabs id="section">
+      <tab title="General" value="general">
+        <input id="name">Display name:</input>
+        <menu id="theme_choice">
+          <item value="dark" hint="easy on the eyes">Dark</item>
+          <item value="light" hint="bright">Light</item>
+          <item value="classic" hint="blue, like dialog">Classic</item>
+        </menu>
+      </tab>
+
+      <tab title="Files" value="files">
+        <label class="hint">Pick a config file to import.</label>
+        <filepicker id="import_file" mode="file" start="~" filter="*.conf;*.ini"/>
+        <filepicker id="export_dir" mode="dir" start="~">Export to:</filepicker>
+      </tab>
+
+      <tab title="Schedule" value="schedule">
+        <label>Next backup date:</label>
+        <calendar id="backup_date" default="today" week-start="mon"/>
+        <select id="days" multiple="true" size="4">
+          <option value="mon">Monday</option>
+          <option value="wed">Wednesday</option>
+          <option value="fri">Friday</option>
+          <option value="sun">Sunday</option>
+        </select>
+      </tab>
+    </tabs>
+
+    <spacer/>
+    <buttons align="right">
+      <button value="save" default="true" hotkey="s">Save</button>
+      <button value="cancel" cancel="true" hotkey="c">Cancel</button>
+    </buttons>
+  </window>
+</fdialog>

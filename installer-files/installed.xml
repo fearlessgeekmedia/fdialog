@@ -1,0 +1,7 @@
+<?xml version="1.0"?>
+<!-- Installer result prompt. -->
+<fdialog version="0.2">
+  <msgbox id="installed" title="fdialog installed" width="66" height="12" border="rounded">
+    Installed ${version} to ${bin_path}. ${path_note}
+  </msgbox>
+</fdialog>

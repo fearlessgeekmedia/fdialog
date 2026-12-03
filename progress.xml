@@ -1,0 +1,14 @@
+<?xml version="1.0"?>
+<!-- A live progress bar fed from stdin. Run with:
+       ./slow-job.sh | fdialog progress.xml
+     The document comes from a file argument, so stdin is free for the feed. -->
+<fdialog version="0.2">
+  <window id="job" title="Copying files" width="60" height="9">
+    <label id="status">Starting...</label>
+    <progress id="p" source="stdin" label-for="status" autoclose="true"/>
+    <spacer/>
+    <buttons align="right">
+      <button value="cancel" cancel="true">Cancel</button>
+    </buttons>
+  </window>
+</fdialog>
